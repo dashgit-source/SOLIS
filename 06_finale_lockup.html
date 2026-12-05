@@ -1,0 +1,189 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #F2E4D5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "SolisSans", "Inter", sans-serif;
+    }
+    .v06-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 72px;
+    }
+    .v06-lattice {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    .v06-orb-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 44px;
+    }
+    .v06-stxt {
+      font-size: 62px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #120D0B;
+      opacity: 0;
+    }
+    .v06-orb {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(166, 95, 69, 0.25);
+    }
+    .v06-orb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .v06-dots {
+      position: absolute;
+      width: 820px;
+      height: 820px;
+      opacity: 0;
+    }
+    .v06-focus {
+      font-size: 62px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #120D0B;
+      line-height: 1.18;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+    }
+    .v06-cl, .v06-cr {
+      position: absolute;
+      top: 260px;
+      bottom: 260px;
+      width: 120px;
+      border-radius: 18px;
+      opacity: 0;
+    }
+    .v06-cl { left: 160px; background: #A65F45; }
+    .v06-cr { right: 160px; background: #C47D5A; }
+
+    .v06-final {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+      opacity: 0;
+    }
+    .v06-wmr {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .v06-brand { font-size: 86px; font-weight: 600; letter-spacing: -0.035em; color: #120D0B; line-height: 1; }
+    .v06-prod  { font-size: 86px; font-weight: 400; letter-spacing: -0.03em; color: #A65F45; line-height: 1; }
+    .v06-tag { font-size: 32px; font-weight: 400; letter-spacing: -0.015em; color: #56433A; line-height: 1.35; max-width: 780px; opacity: 0; }
+    .v06-cta {
+      margin-top: 12px;
+      padding: 20px 48px;
+      border-radius: 999px;
+      background: #120D0B;
+      color: #F2E4D5;
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="v06_finale_lockup" data-width="1080" data-height="1920">
+    <svg id="v06-lattice" class="v06-lattice" data-layout-ignore viewBox="0 0 1080 1920" fill="none">
+      <g stroke="#DECBB8" stroke-width="1.4">
+        <rect x="350" y="770" width="380" height="380" rx="40"/>
+        <path d="M180 770 H350 V600 A40 40 0 0 1 390 560 H690 A40 40 0 0 1 730 600 V770 H900 A40 40 0 0 1 940 810 V1110 A40 40 0 0 1 900 1150 H730 V1320 A40 40 0 0 1 690 1360 H390 A40 40 0 0 1 350 1320 V1150 H180 A40 40 0 0 1 140 1110 V810 A40 40 0 0 1 180 770 Z"/>
+      </g>
+    </svg>
+
+    <div id="v06-pa" class="v06-layer">
+      <div class="v06-orb-stack">
+        <span id="v06-top" class="v06-stxt">Elevate</span>
+        <div id="v06-orb" class="v06-orb" data-layout-ignore><img src="assets/silk/terracotta_silk.jpg" alt="" /></div>
+        <span id="v06-bot" class="v06-stxt">every frame</span>
+      </div>
+    </div>
+
+    <div id="v06-pb" class="v06-layer">
+      <svg id="v06-dots" class="v06-dots" data-layout-ignore viewBox="0 0 820 820" fill="none">
+        <circle cx="410" cy="410" r="240" stroke="#D9B9A0" stroke-width="2" stroke-dasharray="2 22" stroke-linecap="round"/>
+        <circle cx="410" cy="410" r="320" stroke="#DECBB8" stroke-width="2" stroke-dasharray="2 28" stroke-linecap="round"/>
+      </svg>
+      <div id="v06-focus" class="v06-focus">
+        <span id="vfw1">Craft</span>
+        <span id="vfw2">stories</span>
+        <span id="vfw3">that</span>
+        <span id="vfw4">move</span>
+        <span id="vfw5">people.</span>
+      </div>
+    </div>
+
+    <div class="v06-layer" data-layout-ignore>
+      <div id="v06-cl" class="v06-cl"></div>
+      <div id="v06-cr" class="v06-cr"></div>
+    </div>
+
+    <div class="v06-layer">
+      <div id="v06-final" class="v06-final">
+        <div class="v06-wmr">
+          <div id="v06-wmg" style="display:flex; gap:6px; align-items:center;" data-layout-ignore>
+            <svg width="30" height="62" viewBox="0 0 22 46" fill="none"><path d="M22 0 A23 23 0 0 0 22 46 Z" fill="#120D0B"/></svg>
+            <svg width="30" height="62" viewBox="0 0 22 46" fill="none"><path d="M0 0 A23 23 0 0 1 0 46 Z" fill="#120D0B"/></svg>
+          </div>
+          <div id="v06-wmt" style="display:flex; align-items:baseline; gap:16px; overflow:hidden;">
+            <span class="v06-brand" data-var-text="brand-name">Solis</span>
+            <span class="v06-prod" data-var-text="product-name">Director</span>
+          </div>
+        </div>
+        <div id="v06-tag" class="v06-tag">Autonomous creative intelligence for film, motion, and sound.</div>
+        <div id="v06-cta" class="v06-cta" data-var-text="cta-label">Start directing</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v06-orb", { scale: 6.5, borderRadius: 28 }, { scale: 1.0, borderRadius: 140, duration: 0.72, ease: "expo.inOut" }, 0);
+    tl.fromTo("#v06-top", { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.36);
+    tl.fromTo("#v06-bot", { autoAlpha: 0, y: -36 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.36);
+    tl.to("#v06-pa", { autoAlpha: 0, scale: 0.94, duration: 0.25 }, 1.72);
+
+    tl.fromTo("#v06-dots", { autoAlpha: 0, scale: 0.84, rotation: -12 }, { autoAlpha: 1, scale: 1.05, rotation: 16, duration: 1.65, ease: "power2.out" }, 1.88);
+    tl.fromTo("#v06-focus", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 1.90);
+    ["#vfw1","#vfw2","#vfw3","#vfw4","#vfw5"].forEach((w, idx) => {
+      tl.fromTo(w, { opacity: 0.16, filter: "blur(4px)" }, { opacity: 1.0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 1.94 + idx * 0.22);
+    });
+    tl.to("#v06-pb", { autoAlpha: 0, duration: 0.18 }, 3.48);
+
+    // Exact V2 56-57s Twin Full-Height Vertical Curtains sweeping inward into Split Aperture!
+    tl.fromTo("#v06-cl", { autoAlpha: 0, x: -320, scaleY: 1.15 }, { autoAlpha: 1, x: 310, scaleY: 0.06, backgroundColor: "#120D0B", duration: 0.78, ease: "expo.inOut" }, 3.58);
+    tl.fromTo("#v06-cr", { autoAlpha: 0, x: 320, scaleY: 1.15 }, { autoAlpha: 1, x: -310, scaleY: 0.06, backgroundColor: "#120D0B", duration: 0.78, ease: "expo.inOut" }, 3.58);
+    tl.to(["#v06-cl","#v06-cr"], { autoAlpha: 0, duration: 0.06 }, 4.35);
+
+    tl.fromTo("#v06-lattice", { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1.05, duration: 3.4, ease: "power2.out" }, 4.36);
+    tl.fromTo("#v06-final", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 4.38);
+    tl.fromTo("#v06-wmg", { x: 140, scale: 0.92 }, { x: 0, scale: 1.0, duration: 0.52, ease: "power4.out" }, 4.40);
+    tl.fromTo("#v06-wmt", { clipPath: "inset(0 100% 0 0)", x: -20 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.58, ease: "power4.out" }, 4.48);
+    tl.fromTo("#v06-tag", { autoAlpha: 0, filter: "blur(4px)", y: 12 }, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power4.out" }, 4.92);
+    tl.fromTo("#v06-cta", { autoAlpha: 0, scaleX: 0.16, scaleY: 0.65 }, { autoAlpha: 1, scaleX: 1.0, scaleY: 1.0, duration: 0.46, ease: "power4.out" }, 5.32);
+
+    window.__timelines["v06_finale_lockup"] = tl;
+  </script>
+</template>

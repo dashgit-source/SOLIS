@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #FCF8F4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "SolisSans", "Inter", sans-serif;
+    }
+    .v05-matte {
+      position: absolute;
+      inset: 28px;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #240E0B;
+    }
+    .v05-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+    }
+    .v05-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 13, 11, 0.52) 0%, rgba(18, 13, 11, 0.24) 74%);
+    }
+    .v05-stack {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      color: #FCF8F4;
+      text-align: center;
+      text-shadow: 0 4px 28px rgba(18, 13, 11, 0.35);
+    }
+    .v05-prefix {
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: rgba(252, 248, 244, 0.88);
+    }
+    .v05-dash {
+      width: 64px;
+      height: 2px;
+      background: rgba(252, 248, 244, 0.72);
+    }
+    .v05-slot {
+      position: relative;
+      width: 820px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v05-t {
+      position: absolute;
+      font-size: 86px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="v05_climax_montage" data-width="1080" data-height="1920">
+    <div class="v05-matte">
+      <img id="vm-bg1" class="v05-bg" data-layout-ignore src="assets/silk/terracotta_silk.jpg" alt="" />
+      <img id="vm-bg2" class="v05-bg" data-layout-ignore src="assets/silk/solar_dusk.jpg" alt="" />
+      <img id="vm-bg3" class="v05-bg" data-layout-ignore src="assets/silk/sandstone_mist.jpg" alt="" />
+      <img id="vm-bg4" class="v05-bg" data-layout-ignore src="assets/silk/kiln_ember.jpg" alt="" />
+      <div class="v05-scrim" data-layout-ignore></div>
+
+      <div class="v05-stack">
+        <div class="v05-prefix">Connect Solis to</div>
+        <div class="v05-dash" data-layout-ignore></div>
+        <div class="v05-slot">
+          <span id="vm-t1" class="v05-t">Resolve</span>
+          <span id="vm-t2" class="v05-t">Cinema</span>
+          <span id="vm-t3" class="v05-t">Sound</span>
+          <span id="vm-t4" class="v05-t">HyperFrames</span>
+          <span id="vm-t5" class="v05-t">Your Team</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const beats = [
+      { bg: "#vm-bg1", txt: "#vm-t1", t: 0.000, d: 0.667 },
+      { bg: "#vm-bg2", txt: "#vm-t2", t: 0.667, d: 0.667 },
+      { bg: "#vm-bg3", txt: "#vm-t3", t: 1.333, d: 0.667 },
+      { bg: "#vm-bg4", txt: "#vm-t4", t: 2.000, d: 0.667 },
+      { bg: "#vm-bg1", txt: "#vm-t5", t: 2.667, d: 0.733 },
+    ];
+    beats.forEach((b, idx) => {
+      tl.set(b.bg, { autoAlpha: 1 }, b.t);
+      tl.fromTo(b.bg, { scale: 1.07 }, { scale: 1.0, duration: b.d, ease: "none" }, b.t);
+      tl.fromTo(b.txt, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power4.out" }, b.t);
+      if (idx < beats.length - 1) {
+        tl.set(b.bg, { autoAlpha: 0 }, b.t + b.d - 0.005);
+        tl.set(b.txt, { autoAlpha: 0 }, b.t + b.d - 0.005);
+      }
+    });
+    window.__timelines["v05_climax_montage"] = tl;
+  </script>
+</template>

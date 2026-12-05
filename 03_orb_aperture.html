@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #F2E4D5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "SolisSans", "Inter", sans-serif;
+    }
+    .v03-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v03-wire {
+      position: absolute;
+      width: 920px;
+      height: 920px;
+      overflow: visible;
+    }
+    .v03-orb {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(166, 95, 69, 0.22);
+    }
+    .v03-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .v03-slit {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      background: #FCF8F4;
+      opacity: 0;
+    }
+    .v03-cap {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 0 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .v03-eye {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7D442F;
+      opacity: 0;
+    }
+    .v03-h1 {
+      font-size: 74px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      color: #120D0B;
+      line-height: 1.08;
+      opacity: 0;
+    }
+    .v03-acc { color: #A65F45; }
+  </style>
+
+  <div id="root" data-composition-id="v03_orb_aperture" data-width="1080" data-height="1920">
+    <!-- Vertical Stacked Vesica Piscis Orbs (1:1 V2 06s-08s Vertical Motif!) -->
+    <div class="v03-stage" data-layout-ignore>
+      <svg id="v03-wire" class="v03-wire" viewBox="0 0 920 920" fill="none">
+        <circle cx="460" cy="460" r="390" stroke="#DECBB8" stroke-width="1.4"/>
+        <circle cx="460" cy="460" r="260" stroke="#D9B9A0" stroke-width="1.1" stroke-dasharray="4 8"/>
+        <line x1="460" y1="60" x2="460" y2="860" stroke="#DECBB8" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <div class="v03-stage" data-layout-ignore>
+      <div id="v03-oa" class="v03-orb"><img src="assets/silk/solar_dusk.jpg" alt="" /></div>
+      <div id="v03-ob" class="v03-orb"><img src="assets/silk/sandstone_mist.jpg" alt="" /></div>
+    </div>
+
+    <div id="v03-slit" class="v03-slit" data-layout-ignore></div>
+
+    <div class="v03-cap">
+      <div id="v03-eye" class="v03-eye">AUTONOMOUS COHESION</div>
+      <div id="v03-h1" class="v03-h1">Precision meets<br/><span class="v03-acc">warmth.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#v03-wire", { rotation: -16, scale: 0.92, autoAlpha: 0 }, { rotation: 16, scale: 1.04, autoAlpha: 1, duration: 2.5, ease: "power2.out" }, 0);
+    // Vertical top/bottom convergence (exact V2 06-08s orb kiss!)
+    tl.fromTo("#v03-oa", { y: -420, x: -30, scale: 0.72, autoAlpha: 0 }, { y: -155, x: 0, scale: 1.0, autoAlpha: 0.92, duration: 1.35, ease: "expo.inOut" }, 0.05);
+    tl.fromTo("#v03-ob", { y: 420, x: 30, scale: 0.72, autoAlpha: 0 }, { y: 155, x: 0, scale: 1.0, autoAlpha: 0.92, duration: 1.35, ease: "expo.inOut" }, 0.05);
+
+    tl.to("#v03-oa", { y: -24, scale: 1.45, duration: 1.05, ease: "expo.inOut" }, 1.45);
+    tl.to("#v03-ob", { y: 24, scale: 1.45, duration: 1.05, ease: "expo.inOut" }, 1.45);
+    tl.fromTo("#v03-slit", { autoAlpha: 0, scaleX: 0.16, scaleY: 0.03, borderRadius: 400 }, { autoAlpha: 1, scaleX: 1.0, scaleY: 1.0, borderRadius: 0, duration: 0.68, ease: "expo.inOut" }, 2.38);
+
+    tl.fromTo("#v03-eye", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.36, ease: "power4.out" }, 2.66);
+    tl.fromTo("#v03-h1", { autoAlpha: 0, filter: "blur(6px)", y: 18 }, { autoAlpha: 1, filter: "blur(0px)", y: 0, duration: 0.44, ease: "power4.out" }, 2.74);
+
+    window.__timelines["v03_orb_aperture"] = tl;
+  </script>
+</template>
